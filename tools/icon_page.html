@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"></head><body>
+<script>
+const { ipcRenderer } = require('electron');
+
+const GOLD_STOPS = [[0, '#F1C777'], [0.5, '#C79B53'], [1, '#8A6A2F']];
+const KANJI_FONT = (px) => `900 ${px}px "Yu Mincho", "Yu Gothic", "MS Gothic", serif`;
+
+function darkBg(ctx, S) {
+  const g = ctx.createRadialGradient(S / 2, S * 0.42, S * 0.05, S / 2, S / 2, S * 0.75);
+  g.addColorStop(0, '#1E232B');
+  g.addColorStop(1, '#090B0F');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, S, S);
+}
+
+function goldKanji(ctx, S, size, cx, cy) {
+  const g = ctx.createLinearGradient(0, cy - size / 2, 0, cy + size / 2);
+  for (const [o, c] of GOLD_STOPS) g.addColorStop(o, c);
+  ctx.font = KANJI_FONT(size);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.shadowColor = 'rgba(199,155,83,0.55)';
+  ctx.shadowBlur = size * 0.09;
+  ctx.fillStyle = g;
+  ctx.fillText('蔵', cx, cy);
+  ctx.shadowBlur = 0;
+}
+
+function drawIcon(S) {
+  const c = document.createElement('canvas');
+  c.width = c.height = S;
+  const ctx = c.getContext('2d');
+  darkBg(ctx, S);
+  // inner gold frame
+  ctx.strokeStyle = 'rgba(199,155,83,0.45)';
+  ctx.lineWidth = S * 0.010;
+  const inset = S * 0.055, r = S * 0.10;
+  ctx.beginPath();
+  ctx.roundRect(inset, inset, S - inset * 2, S - inset * 2, r);
+  ctx.stroke();
+  goldKanji(ctx, S, S * 0.62, S / 2, S * 0.52);
+  // red lacquer hanko seal
+  const hs = S * 0.055;
+  ctx.fillStyle = '#A32C2B';
+  ctx.beginPath();
+  ctx.roundRect(S - inset - hs * 2.1, S - inset - hs * 2.1, hs * 1.6, hs * 1.6, hs * 0.25);
+  ctx.fill();
+  return c.toDataURL('image/png').split(',')[1];
+}
+
+function drawRound(S) {
+  const c = document.createElement('canvas');
+  c.width = c.height = S;
+  const ctx = c.getContext('2d');
+  ctx.beginPath();
+  ctx.arc(S / 2, S / 2, S / 2, 0, Math.PI * 2);
+  ctx.clip();
+  darkBg(ctx, S);
+  ctx.strokeStyle = 'rgba(199,155,83,0.45)';
+  ctx.lineWidth = S * 0.012;
+  ctx.beginPath();
+  ctx.arc(S / 2, S / 2, S * 0.44, 0, Math.PI * 2);
+  ctx.stroke();
+  goldKanji(ctx, S, S * 0.55, S / 2, S * 0.52);
+  return c.toDataURL('image/png').split(',')[1];
+}
+
+function drawForeground(S) {
+  // adaptive icon foreground: transparent, glyph inside the 66% safe zone
+  const c = document.createElement('canvas');
+  c.width = c.height = S;
+  const ctx = c.getContext('2d');
+  goldKanji(ctx, S, S * 0.42, S / 2, S * 0.51);
+  return c.toDataURL('image/png').split(',')[1];
+}
+
+function drawSplash(S) {
+  const c = document.createElement('canvas');
+  c.width = c.height = S;
+  const ctx = c.getContext('2d');
+  darkBg(ctx, S);
+  goldKanji(ctx, S, S * 0.24, S / 2, S * 0.45);
+  ctx.fillStyle = '#F5F2EA';
+  ctx.font = `300 ${S * 0.045}px "Segoe UI", sans-serif`;
+  ctx.textAlign = 'center';
+  const spaced = (t) => t.split('').join('  ');
+  ctx.fillText(spaced('KURA'), S / 2, S * 0.60);
+  ctx.fillStyle = 'rgba(168,162,154,0.8)';
+  ctx.font = `400 ${S * 0.016}px "Segoe UI", sans-serif`;
+  ctx.fillText(spaced('NOBUSCIMMIA'), S / 2, S * 0.645);
+  return c.toDataURL('image/png').split(',')[1];
+}
+
+ipcRenderer.send('icons', {
+  icon: drawIcon(1024),
+  round: drawRound(1024),
+  foreground: drawForeground(1024),
+  splash: drawSplash(2732),
+});
+</script>
+</body></html>

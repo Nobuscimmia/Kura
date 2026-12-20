@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data: kura-photo:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://api.gumroad.com" />
+  <title>Kura</title>
+  <link rel="stylesheet" href="theme/kura.css" />
+</head>
+<body>
+  <!-- animated splash -->
+  <div id="splash">
+    <div class="splash-glow"></div>
+    <div class="splash-kanji">蔵</div>
+    <div class="splash-name">KURA</div>
+    <div class="splash-tag">Nobuscimmia</div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <!-- desktop sidebar -->
+    <aside id="sidebar" class="sidebar glass">
+      <div class="brand">
+        <div class="brand-mark">蔵</div>
+        <div class="brand-text">
+          <span class="brand-name">Kura</span>
+          <span class="brand-sub">Nobuscimmia</span>
+        </div>
+      </div>
+      <nav id="nav-desktop" class="nav"></nav>
+      <div id="sidebar-footer" class="sidebar-footer"></div>
+    </aside>
+
+    <!-- main -->
+    <main id="main" class="main">
+      <div id="view" class="view"></div>
+    </main>
+
+    <!-- mobile bottom nav -->
+    <nav id="nav-mobile" class="bottomnav glass"></nav>
+
+    <!-- floating action button (mobile) -->
+    <button id="fab" class="fab hidden" aria-label="add">+</button>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

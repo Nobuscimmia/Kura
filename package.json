@@ -1,0 +1,57 @@
+{
+  "name": "kura",
+  "productName": "Kura",
+  "version": "1.0.0",
+  "description": "Kura - il magazzino dei tuoi tesori. Collection tracker by Nobuscimmia.",
+  "author": "Nobuscimmia",
+  "license": "SEE LICENSE",
+  "type": "module",
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"core/tests/*.test.js\"",
+    "build:win": "electron-builder --win dir"
+  },
+  "build": {
+    "appId": "com.nobuscimmia.kura",
+    "productName": "Kura",
+    "asar": false,
+    "npmRebuild": false,
+    "directories": { "output": "dist" },
+    "files": [
+      "desktop/**",
+      "ui/**",
+      "core/**",
+      "platform/**",
+      "assets/**",
+      "!core/tests/**",
+      "!node_modules/@capacitor/**",
+      "!node_modules/@capacitor-community/**",
+      "!node_modules/@capacitor-mlkit/**",
+      "!node_modules/capacitor-secure-storage-plugin/**"
+    ],
+    "win": { "target": ["dir"], "icon": "assets/icon.ico" }
+  },
+  "dependencies": {
+    "@capacitor-community/sqlite": "^8.1.0",
+    "@capacitor-mlkit/barcode-scanning": "^8.1.0",
+    "@capacitor/android": "^8.4.1",
+    "@capacitor/app": "^8.1.0",
+    "@capacitor/cli": "^8.4.1",
+    "@capacitor/core": "^8.4.1",
+    "@capacitor/device": "^8.0.2",
+    "@capacitor/filesystem": "^8.1.2",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/share": "^8.0.1",
+    "adm-zip": "^0.5.16",
+    "better-sqlite3": "^12.2.0",
+    "capacitor-secure-storage-plugin": "^0.13.0",
+    "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^37.2.0",
+    "electron-builder": "^26.15.3",
+    "png-to-ico": "^3.0.2"
+  }
+}

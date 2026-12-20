@@ -1,0 +1,22 @@
+{
+  "appId": "com.nobuscimmia.kura",
+  "appName": "Kura",
+  "webDir": "www",
+  "backgroundColor": "#090B0F",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  },
+  "plugins": {
+    "CapacitorSQLite": {
+      "androidIsEncryption": false
+    },
+    "SystemBars": {
+      "style": "DARK",
+      "insetsHandling": "css"
+    }
+  }
+}
